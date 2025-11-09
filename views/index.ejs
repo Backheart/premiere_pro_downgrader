@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Premiere Pro Project Converter</title>
+    <style>
+        body {
+            font-family: system-ui, -apple-system, sans-serif;
+            max-width: 800px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+            line-height: 1.5;
+            color: #1a1a1a;
+        }
+        .container {
+            background: #ffffff;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        .message {
+            padding: 1rem;
+            border-radius: 4px;
+            margin-bottom: 1rem;
+        }
+        .error {
+            background: #fee2e2;
+            color: #991b1b;
+            border: 1px solid #f87171;
+        }
+        .info {
+            background: #e0f2fe;
+            color: #075985;
+            border: 1px solid #7dd3fc;
+        }
+        .instructions {
+            background: #f3f4f6;
+            padding: 1rem;
+            border-radius: 4px;
+            margin: 1rem 0;
+        }
+        select, input[type="file"] {
+            width: 100%;
+            padding: 0.5rem;
+            margin-top: 0.5rem;
+            border: 1px solid #d1d5db;
+            border-radius: 4px;
+        }
+        button {
+            background: #2563eb;
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+        button:hover {
+            background: #1d4ed8;
+        }
+        .steps {
+            margin: 1.5rem 0;
+            padding-left: 1.2rem;
+        }
+        .steps li {
+            margin-bottom: 0.5rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Premiere Pro Project Converter</h1>
+        
+        <% if (message) { %>
+            <div class="message <%= message.includes('error') ? 'error' : 'info' %>">
+                <%= message %>
+            </div>
+        <% } %>
+
+        <div class="instructions">
+            <h3>How to use:</h3>
+            <ol class="steps">
+                <li>Select your Premiere Pro project file (.prproj)</li>
+                <li>Choose the target version you want to convert to</li>
+                <li>Click "Convert Project"</li>
+                <li>When prompted, save the file with the suggested name (includes version number)</li>
+                <li>Open the converted file in your version of Premiere Pro</li>
+            </ol>
+        </div>
+
+        <form method="post" action="/downgrade" enctype="multipart/form-data">
+            <div class="form-group">
+                <label for="prproj">Select Project File:</label>
+                <input type="file" id="prproj" name="prproj" accept=".prproj" required>
+            </div>
+
+            <div class="form-group">
+                <label for="targetVersion">Target Version:</label>
+                <select id="targetVersion" name="targetVersion">
+                    <option value="20">Version 20.0 (2023)</option>
+                    <option value="19">Version 19.0 (2022)</option>
+                    <option value="18">Version 18.0 (2021)</option>
+                    <option value="17">Version 17.0 (2020)</option>
+                    <option value="14">Version 14.0 (2019)</option>
+                </select>
+            </div>
+
+            <button type="submit">Convert Project</button>
+        </form>
+
+        <div class="instructions">
+            <h4>Important Notes:</h4>
+            <ul>
+                <li>Always save the converted file with a new name to preserve your original project</li>
+                <li>Some features may not be available in older versions</li>
+                <li>Make sure to have the target version of Premiere Pro installed</li>
+            </ul>
+        </div>
+    </div>
+</body>
+</html>
